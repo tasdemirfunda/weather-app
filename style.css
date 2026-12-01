@@ -9,14 +9,14 @@ body{
     gap: 20px;
 }
 
-.kart{
+.card{
     background-color: #b3b0aede;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
-div.kart{
+div.card{
    
    width: 380px;
    padding: 12px;
@@ -24,7 +24,7 @@ div.kart{
    border-radius: 10px;
    
 }
-#hizli-sehirler .active{
+#quick-cities .active{
     background-color: #3e7bccde;
 }
 

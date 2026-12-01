@@ -1,145 +1,144 @@
-const form= document.getElementById('arama-formu');
-const input = document.getElementById('sehir-input');
-const mesaj = document.getElementById('mesaj');
-const sonuc = document.getElementById('sonuc');
-const hizliSehir = document.getElementById('hizli-sehirler');
-const sonSehirler = document.getElementById('son-sehirler');
+const searchForm= document.getElementById('search-form');
+const cityInput = document.getElementById('city-input');
+const statusMessage = document.getElementById('status-message');
+const resultBox = document.getElementById('result-box');
+const quickCities = document.getElementById('quick-cities');
+const recentCitiesList = document.getElementById('recent-cities-list');
 
-let sonArananSehirler = [];
+let recentCities = [];
 
-form.addEventListener("reset",function(){
-    const aktifButon=hizliSehir.querySelector(".active");
-    if(aktifButon){
-        aktifButon.classList.remove("active");
+searchForm.addEventListener("reset",function(){
+    const activeButton=quickCities.querySelector(".active");
+    if(activeButton){
+        activeButton.classList.remove("active");
     }
-    sonuc.hidden=true;
-    mesaj.textContent = "Şehir adı temizlendi. Lütfen yeni bir şehir adı girin.";
-    input.focus();
+    resultBox.hidden=true;
+    statusMessage.textContent = "Şehir adı temizlendi. Lütfen yeni bir şehir adı girin.";
+    cityInput.focus();
 });
 
-form.addEventListener("submit", async function(event){
+searchForm.addEventListener("submit", async function(event){
     event.preventDefault();
     //form sayfayı yenilemesin diye preventDefault() kullanılır
     //JavaScript'te bir olay (event) gerçekleştiğinde tarayıcının 
     //o olay için hazırladığı varsayılan (default) eylemi iptal etmek 
     //için kullanılan bir yöntemdir
-    const sehir = input.value.trim();
+    const city = cityInput.value.trim();
     //trim kelimenin başında ve sonundaki boşlukları siler
-    if(!sehir){
-        mesaj.textContent = "Lütfen bir şehir adı girin.";
+    if(!city){
+        statusMessage.textContent = "Lütfen bir şehir adı girin.";
         return;
     }
-    mesaj.textContent ="Şehir aranıyor";
-    sonuc.hidden = true;
+    statusMessage.textContent ="Şehir aranıyor";
+    resultBox.hidden = true;
 
  
-    const veri=await sehirSicakligiGetir(sehir);
-    if(!veri || veri.sicaklik===null || veri.sicaklik===undefined){
-       mesaj.textContent = "Şehir bulunamadı veya sıcaklık alınamadı.";
+    const data=await getCityWeather(city);
+    if(!data || data.temperature===null || data.temperature===undefined){
+       statusMessage.textContent = "Şehir bulunamadı veya sıcaklık alınamadı.";
        return;
     }
-    mesaj.textContent = "";
-    sonuc.textContent=`${veri.sehir}  : ${veri.sicaklik}C`;
-    sonuc.hidden=false;
+    statusMessage.textContent = "";
+    resultBox.textContent=`${data.city}  : ${data.temperature}C`;
+    resultBox.hidden=false;
 
-    sonSehirEkle(veri.sehir);
-    sehirleriGoster();
+    addRecentCity(data.city);
+    renderRecentCities();
     
 });
 
-async function sehirBul(sehir){
+async function findCity(city){
     const url=
     "https://geocoding-api.open-meteo.com/v1/search?name="+
-    encodeURIComponent(sehir)+
+    encodeURIComponent(city)+
     "&count=1&language=tr&format=json";  
 
-const cevap = await fetch(url);
-if(!cevap.ok){
+const response = await fetch(url);
+if(!response.ok){
     return null;
 }
-const veri = await cevap.json();
+const data = await response.json();
 
-if(!veri.results || veri.results.length===0){
+if(!data.results || data.results.length===0){
     return null;
 }
 
-   return veri.results[0];
+   return data.results[0];
 }
 
-async function havaGetir(latitude,longitude){
+async function fetchWeather(latitude,longitude){
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m`;
-    const cevap = await fetch(url);
+    const response = await fetch(url);
 
-    if(!cevap.ok){
+    if(!response.ok){
         return null;
     }
 
-    const veri = await cevap.json();
-    return veri.current ? veri.current.temperature_2m:null;
+    const data = await response.json();
+    return data.current ? data.current.temperature_2m:null;
 }
 
-async function sehirSicakligiGetir(sehir){
-    const konum = await sehirBul(sehir);
-    if(!konum){
+async function getCityWeather(city){
+    const location = await findCity(city);
+    if(!location){
         return null;
     }
-    const sicaklik= await havaGetir(konum.latitude, konum.longitude);
+    const temperature= await fetchWeather(location.latitude, location.longitude);
     return {
-        sehir: konum.name,
-        ulke: konum.country,
-        sicaklik,
+        city: location.name,
+        temperature: temperature,
     };
 }
 
 
-hizliSehir.addEventListener("click",function(event){
+quickCities.addEventListener("click",function(event){
     if(event.target.tagName === "BUTTON"){
-        const oncekiAktifButon=hizliSehir.querySelector(".active");
-        if(oncekiAktifButon){
-            oncekiAktifButon.classList.remove("active");
+        const previousActiveButton=quickCities.querySelector(".active");
+        if(previousActiveButton){
+            previousActiveButton.classList.remove("active");
         }
         event.target.classList.add("active");
 
-        const sehir=event.target.textContent.trim();
+        const city=event.target.textContent.trim();
 
-        input.value=sehir;
-        form.requestSubmit();
+        cityInput.value=city;
+        searchForm.requestSubmit();
     }
 
 
 });
 
-sonSehirler.addEventListener("click",function(event){
+recentCitiesList.addEventListener("click",function(event){
     if(event.target.tagName !== "BUTTON"){
         return;
     }
-    input.value = event.target.textContent.trim();
-    form.requestSubmit();
+    cityInput.value = event.target.textContent.trim();
+    searchForm.requestSubmit();
 });
 
-function sonSehirEkle(sehir){
-    sonArananSehirler = sonArananSehirler.filter(function(kayit) {
-        return kayit.toLocaleLowerCase("tr") !== sehir.toLocaleLowerCase("tr");
+function addRecentCity(city){
+    recentCities = recentCities.filter(function(record) {
+        return record.toLocaleLowerCase("tr") !== city.toLocaleLowerCase("tr");
     });
 
-    sonArananSehirler.unshift(sehir);
-    if(sonArananSehirler.length > 10){
-        sonArananSehirler.pop();
+    recentCities.unshift(city);
+    if(recentCities.length > 10){
+        recentCities.pop();
     }
 }
 
-function sehirleriGoster(){
-    sonSehirler.innerHTML="";
+function renderRecentCities(){
+    recentCitiesList.innerHTML="";
 
-    sonArananSehirler.forEach(function(sehir){
+    recentCities.forEach(function(city){
         const li= document.createElement("li");
-        const buton=document.createElement("button");
+        const button=document.createElement("button");
 
-        buton.type="button";
-        buton.textContent=sehir;
+        button.type="button";
+        button.textContent=city;
 
-        li.appendChild(buton);
-        sonSehirler.appendChild(li);
+        li.appendChild(button);
+        recentCitiesList.appendChild(li);
     
     });
 }

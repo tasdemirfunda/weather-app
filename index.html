@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="style.css" >
 </head>
 <body>
-    <main class="kart">
+    <main class="card">
         <h2>Hava Durumu</h2>
-        <form id="arama-formu">
+        <form id="search-form">
            <input 
-             id="sehir-input"
+             id="city-input"
              type="text"
              placeholder="Şehir giriniz"   
         />
@@ -20,10 +20,10 @@
         <button type="reset">Temizle</button>
         </form>
 
-        <p id="mesaj">Bir şehir ara</p>
-        <section id="sonuc" hidden></section>
+        <p id="status-message">Bir şehir ara</p>
+        <section id="result-box" hidden></section>
     </main>
-    <div class="kart" id="hizli-sehirler">
+    <div class="card" id="quick-cities">
         <h3>Hızlı Şehirler</h3>
         <button type="button">İstanbul</button>
         <button type="button">Bursa</button>
@@ -32,9 +32,9 @@
 
     </div>
 
-    <section class="kart son-sehirler-card">
+    <section class="card recent-cities-card">
         <h3>Son Arananlar</h3>
-        <ul class="son-sehirler-liste" id="son-sehirler"></ul>
+        <ul class="recent-cities-list" id="recent-cities-list"></ul>
     </section>
 
 
