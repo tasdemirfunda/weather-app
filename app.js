@@ -8,10 +8,7 @@ const recentCitiesList = document.getElementById('recent-cities-list');
 let recentCities = [];
 
 searchForm.addEventListener("reset",function(){
-    const activeButton=quickCities.querySelector(".active");
-    if(activeButton){
-        activeButton.classList.remove("active");
-    }
+    updateActiveCity("");
     resultBox.hidden=true;
     statusMessage.textContent = "Şehir adı temizlendi. Lütfen yeni bir şehir adı girin.";
     cityInput.focus();
@@ -23,8 +20,11 @@ searchForm.addEventListener("submit", async function(event){
     //JavaScript'te bir olay (event) gerçekleştiğinde tarayıcının 
     //o olay için hazırladığı varsayılan (default) eylemi iptal etmek 
     //için kullanılan bir yöntemdir
+
+    
     const city = cityInput.value.trim();
     //trim kelimenin başında ve sonundaki boşlukları siler
+        
     if(!city){
         statusMessage.textContent = "Lütfen bir şehir adı girin.";
         return;
@@ -32,19 +32,23 @@ searchForm.addEventListener("submit", async function(event){
     statusMessage.textContent ="Şehir aranıyor";
     resultBox.hidden = true;
 
- 
     const data=await getCityWeather(city);
     if(!data || data.temperature===null || data.temperature===undefined){
        statusMessage.textContent = "Şehir bulunamadı veya sıcaklık alınamadı.";
+       updateActiveCity("");
        return;
     }
     statusMessage.textContent = "";
     resultBox.textContent=`${data.city}  : ${data.temperature}C`;
+    updateActiveCity(data.city);
     resultBox.hidden=false;
+
 
     addRecentCity(data.city);
     renderRecentCities();
-    
+
+  
+
 });
 
 async function findCity(city){
@@ -88,17 +92,13 @@ async function getCityWeather(city){
         city: location.name,
         temperature: temperature,
     };
+    
 }
 
 
 quickCities.addEventListener("click",function(event){
     if(event.target.tagName === "BUTTON"){
-        const previousActiveButton=quickCities.querySelector(".active");
-        if(previousActiveButton){
-            previousActiveButton.classList.remove("active");
-        }
-        event.target.classList.add("active");
-
+     
         const city=event.target.textContent.trim();
 
         cityInput.value=city;
@@ -125,6 +125,7 @@ function addRecentCity(city){
     if(recentCities.length > 10){
         recentCities.pop();
     }
+  
 }
 
 function renderRecentCities(){
@@ -139,6 +140,17 @@ function renderRecentCities(){
 
         li.appendChild(button);
         recentCitiesList.appendChild(li);
-    
+
+       
+    });
+}
+
+function updateActiveCity(city){
+    quickCities.querySelectorAll("button").forEach(function(button){
+        if(button.textContent.trim().toLocaleLowerCase("tr") === city.trim().toLocaleLowerCase("tr")){
+            button.classList.add("active");
+        }else{
+            button.classList.remove("active");
+        }
     });
 }
