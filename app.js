@@ -4,10 +4,10 @@ const statusMessage = document.getElementById("status-message");
 const resultBox = document.getElementById("result-box");
 const quickCities = document.getElementById("quick-cities");
 const recentCitiesList = document.getElementById("recent-cities-list");
+const submitButton = document.getElementById("submit-button");
 
 let recentCities = JSON.parse(localStorage.getItem("recentCities")) || [];
 renderRecentCities();
-
 
 searchForm.addEventListener("reset", function () {
   updateActiveCity("");
@@ -36,12 +36,17 @@ searchForm.addEventListener("submit", async function (event) {
   resultBox.hidden = true;
 
   let data;
+  submitButton.disabled = true;
+  submitButton.textContent = "Aranıyor...";
   try {
     data = await getCityWeather(city);
   } catch (error) {
     statusMessage.textContent =
       "Bağlantı hatası.Lütfen daha sonra tekrar deneyiniz.";
     return;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Ara";
   }
 
   if (!data || data.temperature === null || data.temperature === undefined) {
@@ -129,7 +134,6 @@ function addRecentCity(city) {
   }
 
   localStorage.setItem("recentCities", JSON.stringify(recentCities));
-
 }
 
 function renderRecentCities() {
