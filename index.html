@@ -1,37 +1,53 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hava Durumu</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="card">
-      <h2>Hava Durumu</h2>
-      <form id="search-form">
-        <input id="city-input" type="text" placeholder="Şehir giriniz" />
 
-        <button type="submit" id="submit-button">Ara</button>
-        <button type="reset">Temizle</button>
-      </form>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hava Durumu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-      <p id="status-message">Bir şehir ara</p>
-      <section id="result-box" hidden></section>
-    </main>
-    <div class="card" id="quick-cities">
-      <h3>Hızlı Şehirler</h3>
-      <button type="button">İstanbul</button>
-      <button type="button">Bursa</button>
-      <button type="button">Ankara</button>
-      <button type="button">İzmir</button>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <img src="images.jpg" alt="weather logo">
+      </div>
+      <div class="logo-text">
+        <h1>Hava Durumu</h1>
+        <p>Tahmine bak, gününü planla</p>
+      </div>
     </div>
+    <form id="search-form">
+      <input id="city-input" type="text" placeholder="Şehir giriniz" />
+      <button type="submit" id="submit-button">Ara</button>
+      <button type="reset">Temizle</button>
+    </form>
+  </header>
+  <main>
+    <p id="status-message">Bir şehir ara</p>
+    <section id="result-box" hidden></section>
 
-    <section class="card recent-cities-card">
-      <h3>Son Arananlar</h3>
-      <ul class="recent-cities-list" id="recent-cities-list"></ul>
-    </section>
+    <div class="city-row">
+      <div id="quick-cities">
+        <h3>Hızlı Şehirler</h3>
+        <button type="button">İstanbul</button>
+        <button type="button">Bursa</button>
+        <button type="button">Ankara</button>
+        <button type="button">İzmir</button>
+      </div>
 
-    <script src="app.js"></script>
-  </body>
+      <div id="recent-cities">
+        <h3>Son Arananlar</h3>
+        <ul class="recent-cities-list" id="recent-cities-list"></ul>
+      </div>
+    </div>
+  </main>
+
+
+
+  <script src="app.js"></script>
+</body>
+
 </html>

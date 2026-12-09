@@ -1,40 +1,65 @@
+:root {
+  --green-dark: #0f3d0f;
+  --lime-green: #00ff00;
+  --page-bg: #f0f0f0;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background-color: #d3e1ff;
-  min-height: 100vh;
+  background-color: var(--page-bg);
+  margin: 0;
+  padding: 0;
+  color: var(--green-dark);
+}
+
+header {
+  background-color: var(--green-dark);
+  color: white;
+  padding: 1rem;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 20px;
 }
 
-.card {
-  background-color: #b3b0aede;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-div.card {
-  width: 380px;
-  padding: 12px;
-  margin: 10px 16px;
-  border-radius: 10px;
-}
-#quick-cities .active {
-  background-color: #3e7bccde;
+header .brand {
+
+  display: flex;
+  align-items: center;
+  gap: 2rem;
 }
 
-input,
-button {
-  padding: 10px;
-  margin: 5px;
-  border-radius: 5px;
-  border: 1px solid #eeeaea;
-  font-size: 16px;
+.logo img {
+  width: 150px;
+  height: 150px;
 }
 
-input {
-  width: 200px;
+main {
+  
+  padding: 1rem;
+ 
 }
+
+.city-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+#quick-cities ,
+#recent-cities{
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ 
+}
+
+.recent-cities-list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
