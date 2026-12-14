@@ -7,6 +7,11 @@ const recentCitiesList = document.getElementById("recent-cities-list");
 const submitButton = document.getElementById("submit-button");
 const cityName = document.getElementById("city-name");
 const currentTemp = document.getElementById("current-temp");
+const heroWind = document.getElementById("hero-wind");
+const heroFeelsLike = document.getElementById("hero-feels-like");
+const heroHumidity = document.getElementById("hero-humidity");
+const heroPressure = document.getElementById("hero-pressure");
+const heroMinMaxTemp = document.getElementById("hero-min-max-temp");
 
 let recentCities = JSON.parse(localStorage.getItem("recentCities")) || [];
 renderRecentCities();
@@ -61,6 +66,11 @@ searchForm.addEventListener("submit", async function (event) {
   statusMessage.textContent = "";
   cityName.textContent = data.city;
   currentTemp.textContent = data.temperature + "°C";
+  heroFeelsLike.textContent = data.feelsLike + "°C";
+  heroHumidity.textContent = data.humidity + "%";
+  heroPressure.textContent = data.pressure + " hPa";
+  heroWind.textContent = data.wind + " km/h";
+  heroMinMaxTemp.textContent = data.min + "°C / " + data.max + "°C";
   updateActiveCity(data.city);
   resultBox.hidden = false;
 
@@ -88,7 +98,7 @@ async function findCity(city) {
 }
 
 async function fetchWeather(latitude, longitude) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -96,7 +106,21 @@ async function fetchWeather(latitude, longitude) {
   }
 
   const data = await response.json();
-  return data.current ? data.current.temperature_2m : null;
+
+  if (!data.current) {
+    return null;
+  }
+
+  return {
+    temperature: data.current.temperature_2m,
+    feelsLike: data.current.apparent_temperature,
+    humidity: data.current.relative_humidity_2m,
+    pressure: data.current.surface_pressure,
+    wind: data.current.wind_speed_10m,
+    weatherCode: data.current.weather_code,
+    min: data.daily.temperature_2m_min[0],
+    max: data.daily.temperature_2m_max[0],
+  };
 }
 
 async function getCityWeather(city) {
@@ -104,10 +128,20 @@ async function getCityWeather(city) {
   if (!location) {
     return null;
   }
-  const temperature = await fetchWeather(location.latitude, location.longitude);
+  const weather = await fetchWeather(location.latitude, location.longitude);
+  if (!weather) {
+    return null;
+  }
   return {
     city: location.name,
-    temperature: temperature,
+    temperature: weather.temperature,
+    feelsLike: weather.feelsLike,
+    humidity: weather.humidity,
+    pressure: weather.pressure,
+    wind: weather.wind,
+    weatherCode: weather.weatherCode,
+    min: weather.min,
+    max: weather.max,
   };
 }
 
