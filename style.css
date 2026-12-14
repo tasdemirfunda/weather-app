@@ -1,7 +1,7 @@
 :root {
   --green-dark: #000000;
   --lime-green: #00ff00;
-  --page-bg: #F2F5F3;
+  --page-bg: #f2f5f3;
 }
 
 body {
@@ -22,7 +22,6 @@ header {
 }
 
 header .brand {
-
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -34,10 +33,7 @@ header .brand {
 }
 
 main {
-  
   padding: 1rem;
- 
- 
 }
 
 .city-row {
@@ -47,12 +43,11 @@ main {
   margin-top: 1rem;
 }
 
-#quick-cities ,
-#recent-cities{
- display: flex;
- align-items: center;
- gap: 1rem;
- 
+#quick-cities,
+#recent-cities {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .recent-cities-list {
@@ -63,7 +58,6 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
-
 }
 
 #quick-cities h3,
@@ -75,8 +69,8 @@ main {
   white-space: nowrap;
 }
 
-.hero{
-  display:grid;
+.hero {
+  display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 1rem;
 }
@@ -101,12 +95,12 @@ main {
   border-radius: 16px;
   padding: 1rem;
   display: flex;
-  flex-direction:column;
+  flex-direction: column;
   justify-content: center;
 }
 
-.weather-top{
-  display:flex;
+.weather-top {
+  display: flex;
   justify-content: space-between;
   align-items: center;
 }
@@ -124,8 +118,8 @@ main {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-.weather-main{
-  display:flex;
+.weather-main {
+  display: flex;
   justify-content: space-between;
   align-items: center;
 }

@@ -5,6 +5,8 @@ const resultBox = document.getElementById("result-box");
 const quickCities = document.getElementById("quick-cities");
 const recentCitiesList = document.getElementById("recent-cities-list");
 const submitButton = document.getElementById("submit-button");
+const cityName = document.getElementById("city-name");
+const currentTemp = document.getElementById("current-temp");
 
 let recentCities = JSON.parse(localStorage.getItem("recentCities")) || [];
 renderRecentCities();
@@ -15,6 +17,8 @@ searchForm.addEventListener("reset", function () {
   statusMessage.textContent =
     "Şehir adı temizlendi. Lütfen yeni bir şehir adı girin.";
   cityInput.focus();
+  cityName.textContent = "";
+  currentTemp.textContent = "";
 });
 
 searchForm.addEventListener("submit", async function (event) {
@@ -55,7 +59,8 @@ searchForm.addEventListener("submit", async function (event) {
     return;
   }
   statusMessage.textContent = "";
-  resultBox.textContent = `${data.city}  : ${data.temperature}°C`;
+  cityName.textContent = data.city;
+  currentTemp.textContent = data.temperature + "°C";
   updateActiveCity(data.city);
   resultBox.hidden = false;
 
