@@ -1,7 +1,7 @@
 :root {
-  --green-dark: #f0f0f0;
+  --green-dark: #000000;
   --lime-green: #00ff00;
-  --page-bg: #f0f0f0;
+  --page-bg: #F2F5F3;
 }
 
 body {
@@ -57,11 +57,22 @@ main {
 
 .recent-cities-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   list-style: none;
   margin: 0;
   padding: 0;
+
+}
+
+#quick-cities h3,
+#recent-cities h3 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .hero{
