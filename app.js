@@ -12,6 +12,41 @@ const heroFeelsLike = document.getElementById("hero-feels-like");
 const heroHumidity = document.getElementById("hero-humidity");
 const heroPressure = document.getElementById("hero-pressure");
 const heroMinMaxTemp = document.getElementById("hero-min-max-temp");
+const forecastCity = document.getElementById("forecast-city");
+const forecastList = document.getElementById("forecast-list");
+const heroCondition = document.getElementById("hero-condition");
+const heroIcon = document.getElementById("hero-icon");
+const weatherCodes = {
+  0: { text: "Açık", icon: "☀️" },
+  1: { text: "Çoğunlukla açık", icon: "🌤️" },
+  2: { text: "Parçalı bulutlu", icon: "⛅" },
+  3: { text: "Kapalı", icon: "☁️" },
+  45: { text: "Sisli", icon: "🌫️" },
+  48: { text: "Kırağılı sis", icon: "🌫️" },
+  51: { text: "Hafif çisenti", icon: "🌦️" },
+  53: { text: "Orta çisenti", icon: "🌦️" },
+  55: { text: "Yoğun çisenti", icon: "🌦️" },
+  56: { text: "Hafif donan çisenti", icon: "🌧️" },
+  57: { text: "Yoğun donan çisenti", icon: "🌧️" },
+  61: { text: "Hafif yağmur", icon: "🌧️" },
+  63: { text: "Orta şiddette yağmur", icon: "🌧️" },
+  65: { text: "Şiddetli yağmur", icon: "🌧️" },
+  66: { text: "Hafif donan yağmur", icon: "🌧️" },
+  67: { text: "Şiddetli donan yağmur", icon: "🌧️" },
+  71: { text: "Hafif kar", icon: "🌨️" },
+  73: { text: "Orta şiddette kar", icon: "🌨️" },
+  75: { text: "Yoğun kar", icon: "❄️" },
+  77: { text: "Kar taneleri", icon: "❄️" },
+  80: { text: "Hafif sağanak", icon: "🌦️" },
+  81: { text: "Orta şiddette sağanak", icon: "🌧️" },
+  82: { text: "Şiddetli sağanak", icon: "⛈️" },
+  85: { text: "Hafif kar sağanağı", icon: "🌨️" },
+  86: { text: "Yoğun kar sağanağı", icon: "❄️" },
+  95: { text: "Gök gürültülü fırtına", icon: "⛈️" },
+  96: { text: "Hafif dolulu fırtına", icon: "⛈️" },
+  97: { text: "Şiddetli fırtına", icon: "⛈️" },
+  99: { text: "Şiddetli dolulu fırtına", icon: "⛈️" },
+};
 
 let recentCities = JSON.parse(localStorage.getItem("recentCities")) || [];
 renderRecentCities();
@@ -50,6 +85,7 @@ searchForm.addEventListener("submit", async function (event) {
   try {
     data = await getCityWeather(city);
   } catch (error) {
+    console.error(error);
     statusMessage.textContent =
       "Bağlantı hatası.Lütfen daha sonra tekrar deneyiniz.";
     return;
@@ -65,12 +101,21 @@ searchForm.addEventListener("submit", async function (event) {
   }
   statusMessage.textContent = "";
   cityName.textContent = data.city;
+  forecastCity.textContent = data.city;
+  renderForecast(data.hourly);
   currentTemp.textContent = data.temperature + "°C";
+
   heroFeelsLike.textContent = data.feelsLike + "°C";
   heroHumidity.textContent = data.humidity + "%";
   heroPressure.textContent = data.pressure + " hPa";
   heroWind.textContent = data.wind + " km/h";
   heroMinMaxTemp.textContent = data.min + "°C / " + data.max + "°C";
+  const condition = weatherCodes[data.weatherCode] || {
+    text: "Bilinmiyor",
+    icon: "❓",
+  };
+  heroCondition.textContent = condition.text;
+  heroIcon.textContent = condition.icon;
   updateActiveCity(data.city);
   resultBox.hidden = false;
 
@@ -93,12 +138,11 @@ async function findCity(city) {
   if (!data.results || data.results.length === 0) {
     return null;
   }
-
   return data.results[0];
 }
 
 async function fetchWeather(latitude, longitude) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min&hourly=temperature_2m,precipitation_probability,weather_code&forecast_hours=12&timezone=auto`;
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -106,11 +150,18 @@ async function fetchWeather(latitude, longitude) {
   }
 
   const data = await response.json();
-
   if (!data.current) {
     return null;
   }
-
+  const hourly = data.hourly.time.map(function (time, index) {
+    return {
+      time: time.slice(11, 16),
+      temp: data.hourly.temperature_2m[index],
+      rain: data.hourly.precipitation_probability[index],
+      code: data.hourly.weather_code[index],
+    };
+  });
+  console.log(hourly);
   return {
     temperature: data.current.temperature_2m,
     feelsLike: data.current.apparent_temperature,
@@ -120,6 +171,7 @@ async function fetchWeather(latitude, longitude) {
     weatherCode: data.current.weather_code,
     min: data.daily.temperature_2m_min[0],
     max: data.daily.temperature_2m_max[0],
+    hourly: hourly,
   };
 }
 
@@ -142,6 +194,7 @@ async function getCityWeather(city) {
     weatherCode: weather.weatherCode,
     min: weather.min,
     max: weather.max,
+    hourly: weather.hourly,
   };
 }
 
@@ -168,7 +221,7 @@ function addRecentCity(city) {
   });
 
   recentCities.unshift(city);
-  if (recentCities.length > 10) {
+  if (recentCities.length > 4) {
     recentCities.pop();
   }
 
@@ -187,6 +240,46 @@ function renderRecentCities() {
 
     li.appendChild(button);
     recentCitiesList.appendChild(li);
+  });
+}
+
+function renderForecast(hourly) {
+  forecastList.innerHTML = "";
+
+  hourly.forEach(function (hour, index) {
+    const li = document.createElement("li");
+    li.className = "hour-card";
+    if (index === 0) {
+      li.classList.add("is-now");
+    }
+
+    const condition = weatherCodes[hour.code] || {
+      text: "Bilinmiyor",
+      icon: "❓",
+    };
+
+    const timeSpan = document.createElement("span");
+    timeSpan.className = "hour-time";
+    timeSpan.textContent = index === 0 ? "Şimdi" : hour.time;
+
+    const iconSpan = document.createElement("span");
+    iconSpan.className = "hour-icon";
+    iconSpan.textContent = condition.icon;
+
+    const tempSpan = document.createElement("span");
+    tempSpan.className = "hour-temp";
+    tempSpan.textContent = Math.round(hour.temp) + "°";
+
+    const rainSpan = document.createElement("span");
+    rainSpan.className = "hour-rain";
+    rainSpan.textContent = "💧 %" + hour.rain;
+
+    li.appendChild(timeSpan);
+    li.appendChild(iconSpan);
+    li.appendChild(tempSpan);
+    li.appendChild(rainSpan);
+
+    forecastList.appendChild(li);
   });
 }
 

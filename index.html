@@ -11,7 +11,7 @@
     <header>
       <div class="brand">
         <div class="logo">
-          <img src="images.jpg" alt="weather logo" />
+          <img src="" alt="weather logo" />
         </div>
         <div class="logo-text">
           <h1>Hava Durumu</h1>
@@ -39,6 +39,7 @@
           <ul class="recent-cities-list" id="recent-cities-list"></ul>
         </div>
       </div>
+      <br />
 
       <section class="hero" aria-label="Şehir anlık durumu">
         <figure class="hero-photo">
@@ -94,6 +95,153 @@
           </p>
         </section>
       </section>
+
+      <section class="forecast-card" aria-label="Saatlik hava tahmini">
+  <div class="forecast-header">
+    <div>
+      <h2 class="forecast-label">Saatlik Hava Tahmini</h2>
+      <p class="forecast-subtitle">
+        Önümüzdeki 12 saatlik hava durumu tahmini ·
+        <span id="forecast-city">Şehrin</span> yerel saati
+      </p>
+    </div>
+
+    <div class="forecast-meta">
+      <button
+        type="button"
+        class="suitability-badge"
+        id="suitability-badge-button"
+      >
+        <span id="suitability-range">12.00–15.00</span>
+        <span>Dışarıya uygun</span>
+      </button>
+      <span class="rain-hint">💧 Yağış ihtimali</span>
+    </div>
+  </div>
+
+  <ul class="forecast-list" id="forecast-list">
+    <li class="hour-card is-now">
+      <span class="hour-time">Şimdi</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">06.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">07.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">08.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">09.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">10.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">11.00</span>
+      <span class="hour-icon">🌥️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card is-suitable">
+      <span class="hour-time">12.00</span>
+      <span class="hour-icon">☀️</span>
+      <span class="hour-temp">15°</span>
+      <span class="hour-rain">💧 %5</span>
+    </li>
+    <li class="hour-card is-suitable">
+      <span class="hour-time">13.00</span>
+      <span class="hour-icon">☀️</span>
+      <span class="hour-temp">16°</span>
+      <span class="hour-rain">💧 %5</span>
+    </li>
+    <li class="hour-card is-suitable">
+      <span class="hour-time">14.00</span>
+      <span class="hour-icon">⛅</span>
+      <span class="hour-temp">16°</span>
+      <span class="hour-rain">💧 %10</span>
+    </li>
+    <li class="hour-card is-suitable">
+      <span class="hour-time">15.00</span>
+      <span class="hour-icon">⛅</span>
+      <span class="hour-temp">15°</span>
+      <span class="hour-rain">💧 %15</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">16.00</span>
+      <span class="hour-icon">☁️</span>
+      <span class="hour-temp">14°</span>
+      <span class="hour-rain">💧 %35</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">17.00</span>
+      <span class="hour-icon">🌧️</span>
+      <span class="hour-temp">13°</span>
+      <span class="hour-rain">💧 %65</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">18.00</span>
+      <span class="hour-icon">🌧️</span>
+      <span class="hour-temp">12°</span>
+      <span class="hour-rain">💧 %80</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">19.00</span>
+      <span class="hour-icon">🌧️</span>
+      <span class="hour-temp">12°</span>
+      <span class="hour-rain">💧 %75</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">20.00</span>
+      <span class="hour-icon">🌧️</span>
+      <span class="hour-temp">11°</span>
+      <span class="hour-rain">💧 %60</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">21.00</span>
+      <span class="hour-icon">☁️</span>
+      <span class="hour-temp">11°</span>
+      <span class="hour-rain">💧 %35</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">22.00</span>
+      <span class="hour-icon">☁️</span>
+      <span class="hour-temp">10°</span>
+      <span class="hour-rain">💧 %25</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">23.00</span>
+      <span class="hour-icon">🌙</span>
+      <span class="hour-temp">10°</span>
+      <span class="hour-rain">💧 %20</span>
+    </li>
+    <li class="hour-card">
+      <span class="hour-time">00.00</span>
+      <span class="hour-icon">🌙</span>
+      <span class="hour-temp">9°</span>
+      <span class="hour-rain">💧 %15</span>
+    </li>
+  </ul>
+</section>
     </main>
 
     <script src="app.js"></script>
