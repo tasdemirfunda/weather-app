@@ -1,249 +1,151 @@
 <!doctype html>
 <html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hava Durumu</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
 
-  <body>
-    <header>
-      <div class="brand">
-        <div class="logo">
-          <img src="" alt="weather logo" />
-        </div>
-        <div class="logo-text">
-          <h1>Hava Durumu</h1>
-          <p>Tahmine bak, gününü planla</p>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hava Durumu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        🌩
       </div>
-      <form id="search-form">
-        <input id="city-input" type="text" placeholder="Şehir giriniz" />
-        <button type="submit" id="submit-button">Ara</button>
-        <button type="reset">Temizle</button>
-      </form>
-    </header>
-    <main>
-      <div class="city-row">
-        <div id="quick-cities">
-          <h3>Hızlı Şehirler</h3>
-          <button type="button">İstanbul</button>
-          <button type="button">Bursa</button>
-          <button type="button">Ankara</button>
-          <button type="button">İzmir</button>
-        </div>
-
-        <div id="recent-cities">
-          <h3>Son Arananlar</h3>
-          <ul class="recent-cities-list" id="recent-cities-list"></ul>
-        </div>
+      <div class="logo-text">
+        <h1>Hava Durumu</h1>
+        <p>Tahmine bak, gününü planla</p>
       </div>
-      <br />
+    </div>
+    <form id="search-form">
+      <input id="city-input" type="text" placeholder="Şehir giriniz" />
+      <button type="submit" id="submit-button">Ara</button>
+      <button type="reset">Temizle</button>
+    </form>
+  </header>
+  <main>
+    <div class="city-row">
+      <div id="quick-cities">
+        <h3>Hızlı Şehirler</h3>
+        <button type="button">İstanbul</button>
+        <button type="button">Bursa</button>
+        <button type="button">Ankara</button>
+        <button type="button">İzmir</button>
+      </div>
 
-      <section class="hero" aria-label="Şehir anlık durumu">
-        <figure class="hero-photo">
-          <img src="images (1).jpg" alt="Kız Kulesi ve boğaz" />
-          <span class="hero-badge" id="hero-location">İstanbul</span>
-          <figcaption>
-            <h2 id="hero-city">İstanbul</h2>
-            <span id="hero-place">Kız Kulesi . Üsküdar</span>
-          </figcaption>
-        </figure>
+      <div id="recent-cities">
+        <h3>Son Arananlar</h3>
+        <ul class="recent-cities-list" id="recent-cities-list"></ul>
+      </div>
+    </div>
+    <p id="status-message">Bir şehir ara</p>
 
-        <section class="hero-weather">
-          <div class="weather-top">
-            <p id="status-message">Bir şehir ara</p>
-            <section id="result-box" hidden></section>
-            <h2 class="weather-label">Anlık Hava Durumu</h2>
-            <span class="weather-badge" id="city-name">Şehir Adı</span>
+    <div id="result-box" hidden>
+
+    <section class="hero" aria-label="Şehir anlık durumu">
+      <figure class="hero-photo">
+        <img src="images (1).jpg" alt="Kız Kulesi ve boğaz" />
+        <span class="hero-badge" id="hero-location">İstanbul</span>
+        <figcaption>
+          <h2 id="hero-city">İstanbul</h2>
+          <span id="hero-place">Kız Kulesi . Üsküdar</span>
+        </figcaption>
+      </figure>
+
+      <section class="hero-weather">
+        <div class="weather-top">
+          <h2 class="weather-label">Anlık Hava Durumu</h2>
+          <span class="weather-badge" id="city-name">Şehir Adı</span>
+        </div>
+        <div class="weather-main">
+          <div>
+            <p class="weather-temp" id="current-temp">Sıcaklık</p>
+            <p id="hero-condition">Güneşli</p>
           </div>
-          <div class="weather-main">
-            <div>
-              <p class="weather-temp" id="current-temp">Sıcaklık</p>
-              <p id="hero-condition">Güneşli</p>
-            </div>
-            <span class="weather-icon" id="hero-icon">⛅ </span>
+          <span class="weather-icon" id="hero-icon">⛅ </span>
+        </div>
+
+        <dl class="weather-stats">
+          <div>
+            <dt>Hissedilen</dt>
+            <dd id="hero-feels-like"></dd>
           </div>
+          <div>
+            <dt>Rüzgar</dt>
+            <dd id="hero-wind"></dd>
+          </div>
+          <div>
+            <dt>Nem</dt>
+            <dd id="hero-humidity"></dd>
+          </div>
+          <div>
+            <dt>Basınç</dt>
+            <dd id="hero-pressure"></dd>
+          </div>
+          <div>
+            <dt>En düşük / yüksek</dt>
+            <dd id="hero-min-max-temp"></dd>
+          </div>
+        </dl>
 
-          <dl class="weather-stats">
-            <div>
-              <dt>Hissedilen</dt>
-              <dd id="hero-feels-like"></dd>
-            </div>
-            <div>
-              <dt>Rüzgar</dt>
-              <dd id="hero-wind"></dd>
-            </div>
-            <div>
-              <dt>Nem</dt>
-              <dd id="hero-humidity"></dd>
-            </div>
-            <div>
-              <dt>Basınç</dt>
-              <dd id="hero-pressure"></dd>
-            </div>
-            <div>
-              <dt>En düşük / yüksek</dt>
-              <dd id="hero-min-max-temp"></dd>
-            </div>
-          </dl>
-
-          <p class="weather-best">
-            Dışarı çıkmak için en iyi saat
-            <strong id="hero-best-time">14:00 </strong>
-          </p>
-        </section>
+        <p class="weather-best">
+          Dışarı çıkmak için en iyi saat
+          <strong id="hero-best-time">-- </strong>
+        </p>
       </section>
+    </section>
 
-      <section class="forecast-card" aria-label="Saatlik hava tahmini">
-  <div class="forecast-header">
-    <div>
-      <h2 class="forecast-label">Saatlik Hava Tahmini</h2>
-      <p class="forecast-subtitle">
-        Önümüzdeki 12 saatlik hava durumu tahmini ·
-        <span id="forecast-city">Şehrin</span> yerel saati
-      </p>
+    <section class="forecast-card" aria-label="Saatlik hava tahmini">
+      <div class="forecast-header">
+        <div>
+          <h2 class="forecast-label">Saatlik Hava Tahmini</h2>
+          <p class="forecast-subtitle">
+            Önümüzdeki 12 saatlik hava durumu tahmini ·
+            <span id="forecast-city">Şehrin</span> yerel saati
+          </p>
+        </div>
+
+        <div class="forecast-meta">
+          <button type="button" class="suitability-badge" id="suitability-badge-button">
+            <span id="suitability-range">---</span>
+            <span>Dışarıya uygun</span>
+          </button>
+          <span class="rain-hint">💧 Yağış ihtimali</span>
+        </div>
+      </div>
+
+      <ul class="forecast-list" id="forecast-list">
+
+      </ul>
+    </section>
+
+    <section class="activities" aria-label="Bugün ne yapılır">
+      <h2>Bugün ne yapılır?</h2>
+      <p class="activities-sub" id="activities-sub">Bugünün hava durumuna göre iki plan.</p>
+
+      <div class="activity-grid">
+        <article class="activity-card" id="activity-outdoor">
+          <span class="activity-tag">🚶 Açık hava · <span id="outdoor-time">---</span></span>
+          <h3 id="outdoor-title">Dışarıda vakit geçir</h3>
+          <p id="outdoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+        </article>
+
+        <article class="activity-card" id="activity-indoor">
+          <span class="activity-tag">🏛️ Kapalı alan · <span id="indoor-time">---</span></span>
+          <h3 id="indoor-title">Kapalı mekân planı</h3>
+          <p id="indoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+        </article>
+      </div>
+    </section>
     </div>
+  </main>
+  <footer class="footer">
+    <span>Hava Durumu</span>
+    <span>Veriler Open-Meteo'dan alınır.</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
 
-    <div class="forecast-meta">
-      <button
-        type="button"
-        class="suitability-badge"
-        id="suitability-badge-button"
-      >
-        <span id="suitability-range">12.00–15.00</span>
-        <span>Dışarıya uygun</span>
-      </button>
-      <span class="rain-hint">💧 Yağış ihtimali</span>
-    </div>
-  </div>
-
-  <ul class="forecast-list" id="forecast-list">
-    <li class="hour-card is-now">
-      <span class="hour-time">Şimdi</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">06.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">07.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">08.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">09.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">10.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">11.00</span>
-      <span class="hour-icon">🌥️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card is-suitable">
-      <span class="hour-time">12.00</span>
-      <span class="hour-icon">☀️</span>
-      <span class="hour-temp">15°</span>
-      <span class="hour-rain">💧 %5</span>
-    </li>
-    <li class="hour-card is-suitable">
-      <span class="hour-time">13.00</span>
-      <span class="hour-icon">☀️</span>
-      <span class="hour-temp">16°</span>
-      <span class="hour-rain">💧 %5</span>
-    </li>
-    <li class="hour-card is-suitable">
-      <span class="hour-time">14.00</span>
-      <span class="hour-icon">⛅</span>
-      <span class="hour-temp">16°</span>
-      <span class="hour-rain">💧 %10</span>
-    </li>
-    <li class="hour-card is-suitable">
-      <span class="hour-time">15.00</span>
-      <span class="hour-icon">⛅</span>
-      <span class="hour-temp">15°</span>
-      <span class="hour-rain">💧 %15</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">16.00</span>
-      <span class="hour-icon">☁️</span>
-      <span class="hour-temp">14°</span>
-      <span class="hour-rain">💧 %35</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">17.00</span>
-      <span class="hour-icon">🌧️</span>
-      <span class="hour-temp">13°</span>
-      <span class="hour-rain">💧 %65</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">18.00</span>
-      <span class="hour-icon">🌧️</span>
-      <span class="hour-temp">12°</span>
-      <span class="hour-rain">💧 %80</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">19.00</span>
-      <span class="hour-icon">🌧️</span>
-      <span class="hour-temp">12°</span>
-      <span class="hour-rain">💧 %75</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">20.00</span>
-      <span class="hour-icon">🌧️</span>
-      <span class="hour-temp">11°</span>
-      <span class="hour-rain">💧 %60</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">21.00</span>
-      <span class="hour-icon">☁️</span>
-      <span class="hour-temp">11°</span>
-      <span class="hour-rain">💧 %35</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">22.00</span>
-      <span class="hour-icon">☁️</span>
-      <span class="hour-temp">10°</span>
-      <span class="hour-rain">💧 %25</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">23.00</span>
-      <span class="hour-icon">🌙</span>
-      <span class="hour-temp">10°</span>
-      <span class="hour-rain">💧 %20</span>
-    </li>
-    <li class="hour-card">
-      <span class="hour-time">00.00</span>
-      <span class="hour-icon">🌙</span>
-      <span class="hour-temp">9°</span>
-      <span class="hour-rain">💧 %15</span>
-    </li>
-  </ul>
-</section>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
 </html>

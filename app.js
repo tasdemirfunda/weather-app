@@ -295,3 +295,6 @@ function updateActiveCity(city) {
     }
   });
 }
+
+cityInput.value = "İstanbul";
+searchForm.requestSubmit();
