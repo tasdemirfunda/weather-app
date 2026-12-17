@@ -16,6 +16,13 @@ const forecastCity = document.getElementById("forecast-city");
 const forecastList = document.getElementById("forecast-list");
 const heroCondition = document.getElementById("hero-condition");
 const heroIcon = document.getElementById("hero-icon");
+const heroLocation = document.getElementById("hero-location");
+const heroCity = document.getElementById("hero-city");
+const heroPlace = document.getElementById("hero-place");
+const heroPhoto = document.querySelector(".hero-photo");
+const heroBestTime = document.getElementById("hero-best-time");
+const suitabilityRange = document.getElementById("suitability-range");
+
 const weatherCodes = {
   0: { text: "Açık", icon: "☀️" },
   1: { text: "Çoğunlukla açık", icon: "🌤️" },
@@ -102,7 +109,27 @@ searchForm.addEventListener("submit", async function (event) {
   statusMessage.textContent = "";
   cityName.textContent = data.city;
   forecastCity.textContent = data.city;
+  heroLocation.textContent = data.city;
+  heroCity.textContent = data.city;
+
+  if (data.city.toLocaleLowerCase("tr") === "istanbul") {
+    heroPlace.textContent = "Kız Kulesi . Üsküdar";
+    heroPhoto.hidden = false;
+  } else {
+    heroPlace.textContent = "";
+    heroPhoto.hidden = true;
+  }
+
   renderForecast(data.hourly);
+  const bestRange = findBestRange(data.hourly);
+  if (bestRange) {
+    const rangeText = bestRange.start + " – " + bestRange.end;
+    heroBestTime.textContent = rangeText;
+    suitabilityRange.textContent = rangeText;
+  } else {
+    heroBestTime.textContent = "Uygun saat yok";
+    suitabilityRange.textContent = "Yok";
+  }
   currentTemp.textContent = data.temperature + "°C";
 
   heroFeelsLike.textContent = data.feelsLike + "°C";
@@ -161,7 +188,7 @@ async function fetchWeather(latitude, longitude) {
       code: data.hourly.weather_code[index],
     };
   });
-  console.log(hourly);
+
   return {
     temperature: data.current.temperature_2m,
     feelsLike: data.current.apparent_temperature,
@@ -280,6 +307,14 @@ function renderForecast(hourly) {
     li.appendChild(rainSpan);
 
     forecastList.appendChild(li);
+
+    if (index === 0) {
+      li.classList.add("is-now");
+    }
+
+    if (isSuitable(hour)) {
+      li.classList.add("is-suitable")
+    }
   });
 }
 
@@ -295,6 +330,50 @@ function updateActiveCity(city) {
     }
   });
 }
+
+function isSuitable(hour) {
+  return (
+    hour.temp >= 12 &&
+    hour.temp <= 28 &&
+    hour.rain <= 30 &&
+    [0, 1, 2, 3].includes(hour.code)
+  );
+}
+function findBestRange(hourly) {
+  let best = null;
+  let current = null;
+
+  hourly.forEach(function (hour, index) {
+    if (isSuitable(hour)) {
+      if (!current) {
+        current = { startIndex: index, endIndex: index };
+      } else {
+        current.endIndex = index;
+      }
+
+      if (
+        !best ||
+        current.endIndex - current.startIndex >
+        best.endIndex - best.startIndex
+      ) {
+        best = { startIndex: current.startIndex, endIndex: current.endIndex };
+      }
+    } else {
+      current = null;
+    }
+  });
+
+  if (!best) {
+    return null;
+  }
+
+  const startText = hourly[best.startIndex].time;
+  const lastHour = Number(hourly[best.endIndex].time.slice(0, 2));
+  const endText = String((lastHour + 1) % 24).padStart(2, "0") + ":00";
+
+  return { start: startText, end: endText };
+}
+
 
 cityInput.value = "İstanbul";
 searchForm.requestSubmit();

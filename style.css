@@ -441,7 +441,7 @@ main {
   justify-content: space-between;
   padding: 1rem;
   font-size: 0.75rem;
-  color: #fff;
+  color: #0c0b0b;
 }
 
 @media (max-width: 800px) {
@@ -449,12 +449,17 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
 .hero-photo figcaption {
   position: absolute;
   left: 1.25rem;
   bottom: 1.25rem;
   z-index: 1;
   color: #fff;
+}
+
+.hero-photo[hidden] {
+  display: none;
 }
 
 .hero-photo h2 {
