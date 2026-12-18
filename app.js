@@ -26,11 +26,11 @@ const suitabilityBadge = document.getElementById("suitability-badge-button");
 const outdoorTime = document.getElementById("outdoor-time");
 const outdoorTitle = document.getElementById("outdoor-title");
 const outdoorText = document.getElementById("outdoor-text");
-const outdoorImg = document.getElementById("outdoor-img");
 const indoorTime = document.getElementById("indoor-time");
 const indoorTitle = document.getElementById("indoor-title");
 const indoorText = document.getElementById("indoor-text");
-const indoorImg = document.getElementById("indoor-img");
+const outdoorList = document.getElementById("outdoor-list");
+const indoorList = document.getElementById("indoor-list");
 const activitiesSub = document.getElementById("activities-sub");
 
 const weatherCodes = {
@@ -145,7 +145,7 @@ searchForm.addEventListener("submit", async function (event) {
 
   renderForecast(data.hourly);
   const bestRange = findBestRange(data.hourly);
-  renderActivities(data.city, data.hourly, bestRange);
+  renderActivities(data.city, data.hourly, bestRange, data.latitude, data.longitude);
   if (bestRange) {
     const rangeText = bestRange.start + " – " + bestRange.end;
     heroBestTime.textContent = rangeText;
@@ -237,6 +237,8 @@ async function getCityWeather(city) {
   }
   return {
     city: location.name,
+    latitude: location.latitude,
+    longitude: location.longitude,
     temperature: weather.temperature,
     feelsLike: weather.feelsLike,
     humidity: weather.humidity,
@@ -395,31 +397,68 @@ function findBestRange(hourly) {
 }
 
 
-// Wikipedia sayfa başlıkları. Listede olmayan şehirlerde hero görseli şehir adından aranır.
+// Her şehir için elle seçilmiş yerler.
+// wiki: Wikipedia sayfa başlığı (görsel buradan çekilir)
+// period: önerilen zaman dilimi -> morning (sabah), afternoon (öğleden sonra), evening (akşam), any (gün boyu)
 const cityData = {
   istanbul: {
     heroTitle: "Kız Kulesi",
     place: "Kız Kulesi · Üsküdar",
-    outdoorTitle: "Moda, Kadıköy",
-    indoorTitle: "İstanbul Modern",
+    outdoor: [
+      { name: "Moda Sahili", wiki: "Moda, Kadıköy", period: "afternoon", desc: "Deniz kenarında yürüyüş ve çay molası." },
+      { name: "Emirgan Korusu", wiki: "Emirgan Korusu", period: "morning", desc: "Geniş yeşil alanda sakin bir sabah yürüyüşü." },
+      { name: "Galata Kulesi", wiki: "Galata Kulesi", period: "evening", desc: "Gün batımında Haliç ve tarihi yarımada manzarası." },
+      { name: "Sultanahmet Meydanı", wiki: "Sultanahmet Meydanı", period: "any", desc: "Ayasofya ve Sultanahmet Camii arasında açık hava turu." },
+    ],
+    indoor: [
+      { name: "İstanbul Modern", wiki: "İstanbul Modern", period: "any", desc: "Boğaz kıyısında modern ve çağdaş sanat sergileri." },
+      { name: "Yerebatan Sarnıcı", wiki: "Yerebatan Sarnıcı", period: "any", desc: "Yağmurdan etkilenmeyen, serin ve atmosferik bir tarihi mekân." },
+      { name: "Kapalıçarşı", wiki: "Kapalıçarşı", period: "any", desc: "Çatı altında binlerce dükkân, alışveriş ve çay molası." },
+    ],
   },
   bursa: {
     heroTitle: "Bursa",
     place: "Bursa",
-    outdoorTitle: "Uludağ",
-    indoorTitle: "Bursa Kent Müzesi",
+    outdoor: [
+      { name: "Uludağ", wiki: "Uludağ", period: "morning", desc: "Doğa yürüyüşü ve dağ havası için sabah saatleri." },
+      { name: "Cumalıkızık", wiki: "Cumalıkızık", period: "afternoon", desc: "Osmanlı dönemi köy dokusunda taş sokaklarda gezinti." },
+      { name: "Bursa Botanik Parkı", wiki: "Botanik Parkı (Bursa)", period: "any", desc: "Yeşil alanda yürüyüş ve piknik için rahat bir park." },
+    ],
+    indoor: [
+      { name: "Ulu Cami", wiki: "Bursa Ulu Camii", period: "any", desc: "Bursa'nın simgesi, hat sanatıyla bilinen büyük cami." },
+      { name: "Koza Han", wiki: "Koza Han", period: "any", desc: "İpek ticaretinin merkezi, avlusunda çay içilen tarihi han." },
+      { name: "Bursa Kent Müzesi", wiki: "Bursa Kent Müzesi", period: "any", desc: "Şehrin tarihini anlatan kapalı alan müzesi." },
+    ],
   },
   ankara: {
     heroTitle: "Anıtkabir",
     place: "Anıtkabir · Çankaya",
-    outdoorTitle: "Gençlik Parkı",
-    indoorTitle: "Anadolu Medeniyetleri Müzesi",
+    outdoor: [
+      { name: "Anıtkabir", wiki: "Anıtkabir", period: "any", desc: "Geniş meydanlar ve müze ile Ankara'nın en önemli durağı." },
+      { name: "Eymir Gölü", wiki: "Eymir Gölü", period: "morning", desc: "Göl çevresinde yürüyüş ve bisiklet için sabah saatleri." },
+      { name: "Kuğulu Park", wiki: "Kuğulu Park", period: "afternoon", desc: "Şehrin ortasında göletli, sakin bir mola noktası." },
+      { name: "Ankara Kalesi", wiki: "Ankara Kalesi", period: "evening", desc: "Dar sokaklar ve gün batımında şehir manzarası." },
+    ],
+    indoor: [
+      { name: "Anadolu Medeniyetleri Müzesi", wiki: "Anadolu Medeniyetleri Müzesi", period: "any", desc: "Anadolu'nun binlerce yıllık tarihini anlatan dünyaca ünlü müze." },
+      { name: "Ankara Etnografya Müzesi", wiki: "Ankara Etnografya Müzesi", period: "any", desc: "Türk kültürü ve el sanatları koleksiyonu." },
+      { name: "CerModern", wiki: "CerModern", period: "any", desc: "Eski bir depo binasında çağdaş sanat sergileri." },
+    ],
   },
   izmir: {
     heroTitle: "Saat Kulesi, İzmir",
     place: "Saat Kulesi · Konak",
-    outdoorTitle: "Kordon, İzmir",
-    indoorTitle: "İzmir Arkeoloji Müzesi",
+    outdoor: [
+      { name: "Kordon", wiki: "Kordon, İzmir", period: "afternoon", desc: "Körfez boyunca yürüyüş, bisiklet ve deniz manzarası." },
+      { name: "Konak Saat Kulesi", wiki: "İzmir Saat Kulesi", period: "morning", desc: "Konak Meydanı'nda şehrin simgesi, çevresinde kısa bir gezinti." },
+      { name: "Tarihi Asansör", wiki: "Tarihi Asansör", period: "evening", desc: "Üst terastan körfez manzarasıyla gün batımı." },
+      { name: "Kadifekale", wiki: "Kadifekale", period: "evening", desc: "Şehrin tamamını gören antik kale ve seyir noktası." },
+    ],
+    indoor: [
+      { name: "İzmir Arkeoloji Müzesi", wiki: "İzmir Arkeoloji Müzesi", period: "any", desc: "Ege'nin antik dönem heykel ve buluntuları." },
+      { name: "Kemeraltı Çarşısı", wiki: "Kemeraltı", period: "any", desc: "Hanlar, dükkânlar ve kafelerle kapalı çarşı gezisi." },
+      { name: "Kızlarağası Hanı", wiki: "Kızlarağası Hanı", period: "any", desc: "Tarihi han avlusunda çay ve kahve molası." },
+    ],
   },
 };
 
@@ -428,6 +467,20 @@ function getCityInfo(city) {
 }
 
 const wikiCache = {};
+
+async function searchWikiPhoto(title) {
+  const url =
+    "https://tr.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" +
+    encodeURIComponent(title) +
+    "&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=300&format=json&formatversion=2&origin=*";
+  const response = await fetch(url);
+  if (!response.ok) {
+    return null;
+  }
+  const data = await response.json();
+  const page = data.query && data.query.pages && data.query.pages[0];
+  return (page && page.thumbnail && page.thumbnail.source) || null;
+}
 
 async function fetchWikiPhoto(title) {
   if (!title) {
@@ -448,6 +501,9 @@ async function fetchWikiPhoto(title) {
         (data.thumbnail && data.thumbnail.source) ||
         (data.originalimage && data.originalimage.source) ||
         null;
+    } else if (response.status === 404) {
+      // Sayfa adı yanlışsa en yakın sayfayı arayıp görselini al
+      photo = await searchWikiPhoto(title);
     }
   } catch (error) {
     console.error(error);
@@ -474,69 +530,283 @@ async function loadHeroPhoto(title, city) {
   }
 }
 
-function setPhoto(img, src) {
-  if (src) {
-    img.src = src;
-    img.hidden = false;
-  } else {
-    img.removeAttribute("src");
-    img.hidden = true;
-  }
-}
-
 function findRainStart(hourly) {
   return hourly.find(function (hour) {
     return hour.rain >= 50 || hour.code >= 51;
   });
 }
 
-function renderActivities(city, hourly, bestRange) {
+function periodOf(time) {
+  const hour = Number(time.slice(0, 2));
+  if (hour >= 6 && hour < 12) {
+    return "morning";
+  }
+  if (hour >= 12 && hour < 18) {
+    return "afternoon";
+  }
+  if (hour >= 18) {
+    return "evening";
+  }
+  return "night";
+}
+
+function hourEnd(time) {
+  const hour = Number(time.slice(0, 2));
+  return String((hour + 1) % 24).padStart(2, "0") + ":00";
+}
+
+// Bir zaman diliminde dışarı için uygun saatleri bulur.
+function suitableRange(hourly, period) {
+  const hours = hourly.filter(function (hour) {
+    return isSuitable(hour) && (period === "any" || periodOf(hour.time) === period);
+  });
+  if (hours.length === 0) {
+    return null;
+  }
+  return {
+    count: hours.length,
+    text: hours[0].time + "–" + hourEnd(hours[hours.length - 1].time),
+  };
+}
+
+
+// ---- Listede olmayan şehirler: Wikipedia'dan yakındaki yerler ----
+const outdoorWords = ["park", "sahil", "göl", "tepe", "kale", "meydan", "orman", "koru", "plaj", "köprü", "bahçe", "vadi", "şelale", "kule", "yayla", "burun", "ada", "kordon"];
+const indoorWords = ["müze", "cami", "kilise", "çarşı", "galeri", "saray", "kütüphane", "hamam", "köşk", "medrese", "türbe", "sinagog", "bedesten", "tiyatro", "sanat", "kasr", "manastır", "kervansaray", "han", "konağ"];
+const excludeWords = ["lise", "okul", "ilkokul", "ortaokul", "üniversite", "fakülte", "hastane", "mahalle", "belediye", "otel", "istasyon", "stadyum", "kampüs", "kışla", "havaalan", "hat", "metro", "otogar"];
+
+const nearbyCache = {};
+
+function titleWords(title) {
+  return title
+    .toLocaleLowerCase("tr")
+    .replace(/[(),]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function hasWord(words, list) {
+  return words.some(function (word) {
+    if (word === "han" || word === "hanı") {
+      return list.includes("han");
+    }
+    return list.some(function (stem) {
+      if (stem === "han") {
+        return false;
+      }
+      // Boztepe, Uzungöl gibi birleşik adlar için tepe ve göl kelimeleri içinde aranır
+      if (stem === "tepe" || stem === "göl") {
+        return word.includes(stem);
+      }
+      return word.startsWith(stem);
+    });
+  });
+}
+
+function shorten(text) {
+  if (!text) {
+    return "";
+  }
+  return text.length > 110 ? text.slice(0, 107).trim() + "..." : text;
+}
+
+async function fetchNearbyPlaces(lat, lon) {
+  const key = lat.toFixed(2) + "," + lon.toFixed(2);
+  if (key in nearbyCache) {
+    return nearbyCache[key];
+  }
+
+  const result = { outdoor: [], indoor: [] };
+  try {
+    const url =
+      "https://tr.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=" +
+      lat + "%7C" + lon +
+      "&ggsradius=10000&ggslimit=50&ggsnamespace=0&prop=pageimages%7Cextracts%7Cdescription" +
+      "&piprop=thumbnail&pithumbsize=200&pilimit=max&exintro=1&explaintext=1&exsentences=1&exlimit=max" +
+      "&format=json&formatversion=2&origin=*";
+    const response = await fetch(url);
+    if (response.ok) {
+      const data = await response.json();
+      const pages = ((data.query && data.query.pages) || []).slice();
+      pages.sort(function (a, b) {
+        return a.index - b.index;
+      });
+
+      pages.forEach(function (page) {
+        if (!page.thumbnail) {
+          return;
+        }
+        const words = titleWords(page.title);
+        if (hasWord(words, excludeWords)) {
+          return;
+        }
+        const place = {
+          name: page.title.replace(/\s*\(.*\)$/, ""),
+          photo: page.thumbnail.source,
+          desc: shorten(page.extract || page.description),
+          period: "any",
+        };
+        if (hasWord(words, indoorWords)) {
+          result.indoor.push(place);
+        } else if (hasWord(words, outdoorWords)) {
+          result.outdoor.push(place);
+        }
+      });
+    }
+  } catch (error) {
+    console.error(error);
+  }
+
+  nearbyCache[key] = result;
+  return result;
+}
+
+const periodNames = {
+  morning: "Sabah",
+  afternoon: "Öğleden sonra",
+  evening: "Akşam",
+  any: "Gün boyu",
+};
+
+async function loadPlacePhoto(img, title) {
+  const photo = await fetchWikiPhoto(title);
+  if (photo) {
+    img.src = photo;
+    img.hidden = false;
+  }
+}
+
+function renderPlaceList(list, places) {
+  list.innerHTML = "";
+
+  places.forEach(function (place) {
+    const li = document.createElement("li");
+    li.className = "place-item";
+
+    const img = document.createElement("img");
+    img.className = "place-img";
+    img.alt = place.name;
+    img.hidden = true;
+    img.loading = "lazy";
+    if (place.photo) {
+      img.src = place.photo;
+      img.hidden = false;
+    } else {
+      loadPlacePhoto(img, place.wiki || place.name);
+    }
+
+    const body = document.createElement("div");
+    body.className = "place-body";
+
+    const name = document.createElement("strong");
+    name.textContent = place.name;
+
+    const when = document.createElement("span");
+    when.className = "place-time";
+    when.textContent = place.when;
+
+    const desc = document.createElement("p");
+    desc.textContent = place.desc;
+
+    body.appendChild(name);
+    body.appendChild(when);
+    body.appendChild(desc);
+    li.appendChild(img);
+    li.appendChild(body);
+    list.appendChild(li);
+  });
+}
+
+function applyActivities(city, hourly, bestRange, source) {
+  const rainHour = findRainStart(hourly);
+
   activitiesSub.textContent =
-    city + "'da bugünün hava durumuna göre iki plan.";
+    city + "'da bugünün hava durumuna ve saatlere göre öneriler.";
+
+  // Açık hava: uygun saati olan yerler, uygun saat sayısına göre sıralanır
+  let outdoorPlaces = [];
+  if (source) {
+    outdoorPlaces = source.outdoor
+      .map(function (place) {
+        return { place: place, range: suitableRange(hourly, place.period) };
+      })
+      .filter(function (item) {
+        return item.range;
+      })
+      .sort(function (a, b) {
+        return b.range.count - a.range.count;
+      })
+      .slice(0, 3)
+      .map(function (item) {
+        return Object.assign({}, item.place, {
+          when: periodNames[item.place.period] + " · " + item.range.text,
+        });
+      });
+  }
 
   if (bestRange) {
     outdoorTime.textContent = bestRange.start + "–" + bestRange.end;
-    outdoorTitle.textContent = "Yürüyüşe çık";
-    outdoorText.textContent =
-      "Yağış ihtimali düşük. Dışarıda vakit geçirmek için günün en uygun aralığı.";
+    outdoorTitle.textContent = "Dışarıda gezilecek yerler";
+    outdoorText.textContent = source
+      ? "Hava uygun, yağış ihtimali düşük. Saat aralığına en iyi uyan yerler:"
+      : "Yağış ihtimali düşük. Dışarıda vakit geçirmek için günün en uygun aralığı.";
   } else {
     outdoorTime.textContent = "---";
     outdoorTitle.textContent = "Dışarısı pek uygun değil";
     outdoorText.textContent =
-      "Önümüzdeki saatlerde dışarı çıkmak için uygun bir aralık görünmüyor.";
+      "Önümüzdeki saatlerde dışarı çıkmak için uygun bir aralık görünmüyor. Kapalı alan planına bak.";
+    outdoorPlaces = [];
   }
 
-  const rainHour = findRainStart(hourly);
+  // Kapalı alan
+  let indoorPlaces = [];
+  if (source) {
+    indoorPlaces = source.indoor.slice(0, 3).map(function (place) {
+      return Object.assign({}, place, {
+        when: rainHour ? rainHour.time + "'den sonra" : "Yedek plan",
+      });
+    });
+  }
+
   if (rainHour) {
     indoorTime.textContent = rainHour.time + "'den sonra";
-    indoorTitle.textContent = "Müze veya sergi gez";
+    indoorTitle.textContent = "Yağmura karşı kapalı mekânlar";
     indoorText.textContent =
-      "Yağış ihtimali %" + rainHour.rain +
-      "'e çıkıyor. Yağmur başlarsa kapalı mekân iyi bir alternatif.";
+      "Yağış ihtimali %" + rainHour.rain + "'e çıkıyor. Yağmur başlarsa şunlara bakabilirsin:";
   } else {
-    indoorTime.textContent = "Tüm gün";
-    indoorTitle.textContent = "Kafe veya kitapçı";
-    indoorText.textContent =
-      "Yağmur beklenmiyor ama kapalı mekân planı yedek olarak durur.";
+    indoorTime.textContent = "Yedek plan";
+    indoorTitle.textContent = "Yağmur beklenmiyor";
+    indoorText.textContent = source
+      ? "Önümüzdeki saatlerde yağış yok. Yine de yedek olarak:"
+      : "Önümüzdeki saatlerde güçlü bir yağış görünmüyor.";
   }
 
+  renderPlaceList(outdoorList, outdoorPlaces);
+  renderPlaceList(indoorList, indoorPlaces);
+}
+
+let activitiesToken = 0;
+
+function renderActivities(city, hourly, bestRange, lat, lon) {
+  const token = ++activitiesToken;
   const info = getCityInfo(city);
-  setPhoto(outdoorImg, null);
-  setPhoto(indoorImg, null);
+
   if (info) {
-    loadPhoto(outdoorImg, info.outdoorTitle);
-    loadPhoto(indoorImg, info.indoorTitle);
+    applyActivities(city, hourly, bestRange, info);
+    return;
   }
-}
 
-async function loadPhoto(img, title) {
-  const requested = img.dataset.token = String(Date.now() + Math.random());
-  const photo = await fetchWikiPhoto(title);
-  if (img.dataset.token === requested) {
-    setPhoto(img, photo);
-  }
+  // Önce genel metni göster, yakındaki yerler gelince listeyi doldur
+  applyActivities(city, hourly, bestRange, null);
+  fetchNearbyPlaces(lat, lon).then(function (nearby) {
+    if (token !== activitiesToken) {
+      return;
+    }
+    if (nearby.outdoor.length > 0 || nearby.indoor.length > 0) {
+      applyActivities(city, hourly, bestRange, nearby);
+    }
+  });
 }
-
 
 cityInput.value = "İstanbul";
 searchForm.requestSubmit();

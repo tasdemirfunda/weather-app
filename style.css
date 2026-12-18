@@ -590,3 +590,68 @@ main,
 .hero:has(.hero-photo[hidden]) {
   grid-template-columns: 1fr;
 }
+
+/* öneri listesi */
+.activity-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.place-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.place-list:empty {
+  display: none;
+}
+
+.place-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.place-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.place-img[hidden] {
+  display: none;
+}
+
+.place-body {
+  min-width: 0;
+}
+
+.place-body strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.place-time {
+  display: inline-block;
+  margin: 0.15rem 0;
+  font-size: 0.75rem;
+  background: #eef7e6;
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+}
+
+.place-body p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+}
+
+.weather-best strong {
+  white-space: nowrap;
+}
