@@ -2,7 +2,9 @@
 
 Şehir adını yaz, anlık hava durumuna ve önümüzdeki 12 saatlik tahmine bak, **dışarı çıkmak için en iyi saat aralığını** gör. Yağmur ya da güneş fark etmez, uygulama güne göre açık hava ve kapalı mekân önerileri sunar.
 
-🔗 **Canlı demo:** [KULLANICI_ADI.github.io/REPO_ADI](https://KULLANICI_ADI.github.io/REPO_ADI/)
+🔗 **Canlı demo:** https://tasdemirfunda.github.io/weather-app/
+git clone https://github.com/tasdemirfunda/weather-app.git
+cd weather-app
 
 ![Masaüstü görünümü](screenshots/desktop.png)
 
