@@ -46,7 +46,7 @@
 
     <section class="hero" aria-label="Şehir anlık durumu">
       <figure class="hero-photo">
-        <img src="images (1).jpg" alt="Kız Kulesi ve boğaz" />
+        <img src="" alt="" />
         <span class="hero-badge" id="hero-location">İstanbul</span>
         <figcaption>
           <h2 id="hero-city">İstanbul</h2>
@@ -127,15 +127,21 @@
 
       <div class="activity-grid">
         <article class="activity-card" id="activity-outdoor">
-          <span class="activity-tag">🚶 Açık hava · <span id="outdoor-time">---</span></span>
-          <h3 id="outdoor-title">Dışarıda vakit geçir</h3>
-          <p id="outdoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+          <div class="activity-body">
+            <span class="activity-tag">🚶 Açık hava · <span id="outdoor-time">---</span></span>
+            <h3 id="outdoor-title">Dışarıda vakit geçir</h3>
+            <p id="outdoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+          </div>
+          <img class="activity-img" id="outdoor-img" alt="" hidden />
         </article>
 
         <article class="activity-card" id="activity-indoor">
-          <span class="activity-tag">🏛️ Kapalı alan · <span id="indoor-time">---</span></span>
-          <h3 id="indoor-title">Kapalı mekân planı</h3>
-          <p id="indoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+          <div class="activity-body">
+            <span class="activity-tag">🏛️ Kapalı alan · <span id="indoor-time">---</span></span>
+            <h3 id="indoor-title">Kapalı mekân planı</h3>
+            <p id="indoor-text">Bir şehir arayınca öneri burada görünecek.</p>
+          </div>
+          <img class="activity-img" id="indoor-img" alt="" hidden />
         </article>
       </div>
     </section>
@@ -143,7 +149,7 @@
   </main>
   <footer class="footer">
     <span>Hava Durumu</span>
-    <span>Veriler Open-Meteo'dan alınır.</span>
+    <span>Veriler Open-Meteo'dan, görseller Wikipedia'dan alınır.</span>
   </footer>
   <script src="app.js"></script>
 </body>
